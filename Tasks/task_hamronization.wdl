@@ -41,7 +41,7 @@ task run_hAMRonize {
         Int gb_req
     }
     runtime{
-        docker: 'thclarke/harmonization'
+        docker: 'thclarke/harmonization_new:latest'
         memory: "~{gb_req} GB"
         continueOnReturnCode: [0, 1]
     }
