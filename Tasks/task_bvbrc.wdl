@@ -194,3 +194,28 @@ task run_BVBRC_get_AMR_results {
     }
 }
 
+task run_BVBRC_transform_AMR_results {
+    meta {
+        author: "Thomas Clarke"
+        email: "toby.h.clarke@gmail.com"
+        description: "Task for running the BV-BRC complete genome analysis tool."
+        version: "1.2"
+    }
+
+    input {
+        File amr_file
+        File quality_file
+        File genome_file
+         }
+
+    runtime {
+        docker: 'danylmb/bvbrc:5.3'
+    }
+    command <<<
+        python3 /bin/bvbrc_transform.py ~{quality_file}  ~{genome_file} ~{amr_file}
+    >>>
+
+    output {
+        File bvbrc_annot_transformed_amrhits                = "bvbrc_amr_annotation.tsv"
+    }
+}
